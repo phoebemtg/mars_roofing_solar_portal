@@ -29,7 +29,7 @@ module Admin
   
         # saves and adds message update (visible by customer)
         msg = status_message(params[:status])
-        RequestUpdateStore.new.add(request_id: req["id"],created_by: "admin",visible_to_customer: true, message: msg)
+        RequestUpdateStore.new.create(request_id: req["id"],created_by: "admin",visible_to_customer: true, message: msg)
         redirect_to admin_request_path(req["id"])
       end
       

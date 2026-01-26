@@ -7,7 +7,7 @@ module Admin
           return redirect_to admin_requests_path, alert: "Request not found"
         end
   
-        RequestUpdateStore.new.add(request_id: req["id"], created_by: "admin", visible_to_customer: true, message: params[:message].strip)
+        RequestUpdateStore.new.create(request_id: req["id"], created_by: "admin", visible_to_customer: true, message: params[:message].strip)
         redirect_to admin_request_path(req["id"]), notice: "Updated"
       end
     end

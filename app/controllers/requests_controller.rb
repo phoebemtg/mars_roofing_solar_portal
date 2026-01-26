@@ -18,7 +18,7 @@ class RequestsController < ApplicationController
     )
 
     # add confirmation message to timeline
-    RequestUpdateStore.new.add(
+    RequestUpdateStore.new.create(
       request_id: req["id"],
       created_by: "system",
       visible_to_customer: true,
@@ -28,17 +28,25 @@ class RequestsController < ApplicationController
     redirect_to request_path(req["tracking_id"])
   end
 
+  # Track request - redirects to show page
+  def track
+    if params[:tracking_id].present?
+      redirect_to request_path(params[:tracking_id])
+    else
+      redirect_to root_path, alert: "Please enter a tracking ID"
+    end
+  end
+
   # Shows one service request and timeline with updates
   def show
 
     # finds request using tracking id (MARS-XXXXXX) or alternatively the UUID
     @request = ServiceRequestStore.new.find_by_tracking_id(params[:id]) || ServiceRequestStore.new.find(params[:id])
-
     unless @request
-      @tracking_id = params[:id]
-      return render :not_found
+      redirect_to root_path, alert: "Please enter a valid tracking ID in the format MARS-XXXXXX"
+      return
     end
-
+    
     @updates = RequestUpdateStore.new.for_request(@request["id"])
   end
 end

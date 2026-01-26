@@ -4,8 +4,7 @@
     <p class="mt-2 text-gray-600">Fill out the form below and we'll get back to you shortly.</p>
   </div>
 
-  <%= form_with url: requests_path, method: :post, class: "bg-white shadow rounded-lg p-8 space-y-6" do |f| %>
-    
+<%= form_with url: requests_path, method: :post, data: { controller: "service-form" }, class: "bg-white shadow rounded-lg p-8 space-y-6" do |f| %>    
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div>
         <label for="customer_name" class="block mb-2 text-sm font-medium text-gray-900">Name</label>
@@ -30,18 +29,30 @@
       <label class="block mb-2 text-sm font-medium text-gray-900">Service Category</label>
       <div class="grid md:grid-cols-2 gap-4">
         <div>
-          <%= radio_button_tag :service_category, "roofing", true, id: "service-roofing", class: "sr-only peer" %>
-          <label for="service-roofing" class="flex items-center justify-center w-full p-4 text-gray-900 bg-white border-2 border-gray-600 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-600">
+          <%= radio_button_tag :service_category, "roofing", true,
+            id: "service-roofing",
+            class: "sr-only peer",
+            data: {
+              service_form_target: "serviceCategory",
+              action: "change->service-form#updateCategories"
+            } %>
+          <label for="service-roofing" class="flex items-center justify-center w-full p-4 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:text-gray-900">
             <div>
               <div class="text-lg font-semibold">Roofing</div>
-              <div class="text-sm text-gray-600">Roof repair, installation, or inspection</div>
+              <div class="text-sm">Roof repair, installation, or inspection</div>
             </div>
           </label>
         </div>
 
         <div>
-          <%= radio_button_tag :service_category, "solar", false, id: "service-solar", class: "sr-only peer" %>
-          <label for="service-solar" class="flex items-center justify-center w-full p-4 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-600 peer-checked:text-gray-900">
+          <%= radio_button_tag :service_category, "solar", false,
+            id: "service-solar",
+            class: "sr-only peer",
+            data: {
+              service_form_target: "serviceCategory",
+              action: "change->service-form#updateCategories"
+            } %>
+          <label for="service-solar" class="flex items-center justify-center w-full p-4 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:text-gray-900">
             <div>
               <div class="text-lg font-semibold">Solar</div>
               <div class="text-sm">Solar panel service or installation</div>
@@ -55,29 +66,41 @@
       <label class="block mb-2 text-sm font-medium text-gray-900">Service Type</label>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div>
-          <%= radio_button_tag :service_type, "installation", true, id: "type-installation", class: "sr-only peer" %>
-          <label for="type-installation" class="flex items-center justify-center w-full p-3 text-gray-900 bg-white border-2 border-gray-600 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-600">
+          <%= radio_button_tag :service_type, "installation", true,
+            id: "type-installation",
+            class: "sr-only peer",
+            data: { action: "change->service-form#updateRadioStyles" } %>
+          <label for="type-installation" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:text-gray-900">
             <span class="font-semibold">Installation</span>
           </label>
         </div>
 
         <div>
-          <%= radio_button_tag :service_type, "repair", false, id: "type-repair", class: "sr-only peer" %>
-          <label for="type-repair" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-600 peer-checked:text-gray-900">
+          <%= radio_button_tag :service_type, "repair", false,
+            id: "type-repair",
+            class: "sr-only peer",
+            data: { action: "change->service-form#updateRadioStyles" } %>
+          <label for="type-repair" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:text-gray-900">
             <span class="font-semibold">Repair</span>
           </label>
         </div>
 
         <div>
-          <%= radio_button_tag :service_type, "maintenance", false, id: "type-maintenance", class: "sr-only peer" %>
-          <label for="type-maintenance" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-600 peer-checked:text-gray-900">
+          <%= radio_button_tag :service_type, "maintenance", false,
+            id: "type-maintenance",
+            class: "sr-only peer",
+            data: { action: "change->service-form#updateRadioStyles" } %>
+          <label for="type-maintenance" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:text-gray-900">
             <span class="font-semibold">Maintenance</span>
           </label>
         </div>
 
         <div>
-          <%= radio_button_tag :service_type, "inspection", false, id: "type-inspection", class: "sr-only peer" %>
-          <label for="type-inspection" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-600 peer-checked:text-gray-900">
+          <%= radio_button_tag :service_type, "inspection", false,
+            id: "type-inspection",
+            class: "sr-only peer",
+            data: { action: "change->service-form#updateRadioStyles" } %>
+          <label for="type-inspection" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:text-gray-900">
             <span class="font-semibold">Inspection</span>
           </label>
         </div>
@@ -104,6 +127,7 @@
           "Other"
         ]),
         id: "issue_category",
+        data: { service_form_target: "categorySelect" },
         class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-gray-500 focus:border-gray-500 block w-full p-2.5" %>
     </div>
 

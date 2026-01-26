@@ -6,25 +6,6 @@
     </div>
   </div>
 
-  <!-- Summary Stats -->
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-    <div class="block p-6 bg-white border border-gray-200 rounded-lg shadow">
-      <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900"><%= @total_count || 0 %></h5>
-      <p class="font-normal text-gray-600">Total Requests</p>
-    </div>
-    <div class="block p-6 bg-white border border-gray-200 rounded-lg shadow">
-      <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900"><%= @pending_count || 0 %></h5>
-      <p class="font-normal text-gray-600">Pending</p>
-    </div>
-    <div class="block p-6 bg-white border border-gray-200 rounded-lg shadow">
-      <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900"><%= @in_progress_count || 0 %></h5>
-      <p class="font-normal text-gray-600">In Progress</p>
-    </div>
-    <div class="block p-6 bg-white border border-gray-200 rounded-lg shadow">
-      <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900"><%= @completed_count || 0 %></h5>
-      <p class="font-normal text-gray-600">Completed</p>
-    </div>
-  </div>
 
   <!-- Filters Card -->
   <div class="block p-6 bg-white border border-gray-200 rounded-lg shadow mb-6">
