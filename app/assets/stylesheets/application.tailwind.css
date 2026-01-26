@@ -1,83 +1,46 @@
 @import "tailwindcss";
 
-/* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
-
-@theme {
-  /* MARS Brand Colors - matching marsenergy.com */
-  --color-mars-bg-primary: rgb(249 249 249);
-  --color-mars-bg-secondary: rgb(244 244 244);
-  --color-mars-text-primary: rgb(40 40 40);
-  --color-mars-text-secondary: rgb(105 105 105);
-  --color-mars-border: rgb(229 229 229);
-  --color-mars-accent: rgb(175 73 29);
-
-  /* Override default grays */
-  --color-gray-50: rgb(249 249 249);
-  --color-gray-100: rgb(244 244 244);
-  --color-gray-200: rgb(238 238 238);
-  --color-gray-300: rgb(229 229 229);
-  --color-gray-500: rgb(105 105 105);
-  --color-gray-600: rgb(105 105 105);
-  --color-gray-800: rgb(53 53 53);
-  --color-gray-900: rgb(40 40 40);
-  --color-black: rgb(40 40 40);
-
-  /* Replace blue with dark grey for primary actions */
-  --color-primary-50: rgb(249 249 249);
-  --color-primary-100: rgb(244 244 244);
-  --color-primary-200: rgb(238 238 238);
-  --color-primary-300: rgb(229 229 229);
-  --color-primary-400: rgb(163 163 163);
-  --color-primary-500: rgb(105 105 105);
-  --color-primary-600: rgb(40 40 40);
-  --color-primary-700: rgb(30 30 30);
-  --color-primary-800: rgb(20 20 20);
-  --color-primary-900: rgb(10 10 10);
-
-  /* Font family */
-  --font-family-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-}
+/* Better fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
 
 @layer base {
   body {
-    font-family: var(--font-family-sans);
-    background-color: var(--color-mars-bg-primary);
-    color: var(--color-mars-text-primary);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    font-family: 'Inter', system-ui, sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-family-sans);
+  h1, h2, h3 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
+}
 
-  input, textarea, select, button {
-    font-family: var(--font-family-sans);
-  }
+/* Card hover effects */
+.bg-white.rounded-lg:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  transition: all 0.25s ease;
+}
 
-  /* Replace blue buttons with dark grey */
-  .bg-blue-700,
-  .bg-blue-600 {
-    background-color: var(--color-gray-900) !important;
-  }
+.bg-white.rounded-lg {
+  transition: all 0.25s ease;
+}
 
-  .hover\:bg-blue-800:hover,
-  .hover\:bg-blue-700:hover {
-    background-color: var(--color-gray-800) !important;
-  }
+/* Button hover improvements */
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
 
-  .text-blue-600,
-  .text-blue-700 {
-    color: var(--color-gray-900) !important;
-  }
+button {
+  transition: all 0.2s ease;
+}
 
-  .border-blue-600,
-  .border-blue-700 {
-    border-color: var(--color-gray-900) !important;
-  }
-
-  .focus\:ring-blue-300:focus {
-    --tw-ring-color: rgb(229 229 229) !important;
-  }
+/* Better input focus */
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: rgb(40, 40, 40) !important;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05) !important;
 }
