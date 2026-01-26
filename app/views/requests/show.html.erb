@@ -1,0 +1,110 @@
+<div class="max-w-3xl mx-auto px-6 py-10">
+  <div class="flex items-start justify-between mb-8">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900">Request Status</h1>
+      <p class="mt-2 text-gray-600">
+        Tracking ID: <span class="font-mono font-semibold text-lg"><%= @request["tracking_id"] %></span>
+      </p>
+      <p class="mt-1 text-gray-600">
+        <%= @request["customer_name"] %> • <%= @request["customer_email"] %>
+      </p>
+      <p class="mt-1 text-gray-600">
+        <%= @request["service_category"].capitalize %> - <%= @request["service_type"].capitalize %>
+        <% if @request["address"].present? %>
+          • <%= @request["address"] %>
+        <% end %>
+      </p>
+    </div>
+
+    <% if @request["severity"] == "urgent" %>
+      <span class="bg-red-100 text-red-700 text-sm font-medium px-3 py-1 rounded-full">
+        Urgent
+      </span>
+    <% else %>
+      <span class="bg-gray-100 text-gray-700 text-sm font-medium px-3 py-1 rounded-full">
+        Normal
+      </span>
+    <% end %>
+  </div>
+
+  <div class="bg-white border border-gray-200 rounded-lg p-6 mb-8">
+    <h2 class="text-lg font-semibold text-gray-900 mb-4">Progress</h2>
+    
+    <div class="space-y-4">
+      <% 
+        steps = [
+          ["submitted", "Submitted"],
+          ["triaged", "Triaged"],
+          ["scheduled", "Scheduled"],
+          ["in_progress", "In Progress"],
+          ["completed", "Completed"]
+        ]
+        
+        current_index = steps.map(&:first).index(@request["status"])
+      %>
+      
+      <% steps.each_with_index do |(status, label), index| %>
+        <% is_complete = index <= current_index %>
+        <div class="flex items-center gap-3">
+          <div class="<%= is_complete ? 'bg-gray-900' : 'bg-gray-300' %> h-3 w-3 rounded-full"></div>
+          <span class="<%= is_complete ? 'text-gray-900 font-medium' : 'text-gray-500' %>">
+            <%= label %>
+          </span>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mt-6 pt-6 border-t border-gray-200">
+      <p class="text-sm text-gray-600">
+        Current status: <span class="font-semibold text-gray-900"><%= @request["status"].humanize %></span>
+      </p>
+    </div>
+  </div>
+
+  <div class="bg-white border border-gray-200 rounded-lg p-6 mb-8">
+    <h2 class="text-lg font-semibold text-gray-900 mb-4">Request Details</h2>
+    
+    <div class="space-y-3 text-sm">
+      <div>
+        <span class="text-gray-600">Issue Category:</span>
+        <span class="text-gray-900 font-medium"><%= @request["issue_category"] %></span>
+      </div>
+      
+      <div>
+        <span class="text-gray-600">Description:</span>
+        <p class="text-gray-900 mt-1"><%= @request["description"] %></p>
+      </div>
+      
+      <% if @request["availability"].present? %>
+        <div>
+          <span class="text-gray-600">Availability:</span>
+          <span class="text-gray-900"><%= @request["availability"] %></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="bg-white border border-gray-200 rounded-lg p-6">
+    <h2 class="text-lg font-semibold text-gray-900 mb-4">Updates</h2>
+    
+    <% if @updates.present? && @updates.any? %>
+      <div class="space-y-4">
+        <% @updates.each do |update| %>
+          <div class="border border-gray-200 rounded-lg p-4">
+            <p class="text-sm text-gray-500 mb-2">
+              <%= Time.parse(update["created_at"]).strftime("%B %d, %Y at %I:%M %p") rescue update["created_at"] %>
+            </p>
+            <p class="text-gray-900"><%= update["message"] %></p>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-gray-600">No updates yet. We'll notify you when there are changes to your request.</p>
+    <% end %>
+  </div>
+
+  <div class="mt-8">
+    <%= link_to "Submit Another Request", new_request_path, 
+      class: "inline-block bg-gray-100 hover:bg-gray-200 text-gray-900 font-medium rounded-lg px-5 py-3 transition" %>
+  </div>
+</div>

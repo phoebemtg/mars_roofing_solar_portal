@@ -1,0 +1,143 @@
+<div class="max-w-4xl mx-auto px-6 py-10">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Request Service</h1>
+    <p class="mt-2 text-gray-600">Fill out the form below and we'll get back to you shortly.</p>
+  </div>
+
+  <%= form_with url: requests_path, method: :post, class: "bg-white shadow rounded-lg p-8 space-y-6" do |f| %>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <label for="customer_name" class="block mb-2 text-sm font-medium text-gray-900">Name</label>
+        <%= text_field_tag :customer_name, nil, 
+          required: true, 
+          id: "customer_name",
+          placeholder: "John Smith",
+          class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-gray-500 focus:border-gray-500 block w-full p-2.5" %>
+      </div>
+
+      <div>
+        <label for="customer_email" class="block mb-2 text-sm font-medium text-gray-900">Email</label>
+        <%= email_field_tag :customer_email, nil, 
+          required: true, 
+          id: "customer_email",
+          placeholder: "john@example.com",
+          class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-gray-500 focus:border-gray-500 block w-full p-2.5" %>
+      </div>
+    </div>
+
+    <div>
+      <label class="block mb-2 text-sm font-medium text-gray-900">Service Category</label>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div>
+          <%= radio_button_tag :service_category, "roofing", true, id: "service-roofing", class: "sr-only peer" %>
+          <label for="service-roofing" class="flex items-center justify-center w-full p-4 text-gray-900 bg-white border-2 border-gray-900 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900">
+            <div>
+              <div class="text-lg font-semibold">Roofing</div>
+              <div class="text-sm text-gray-600">Roof repair, installation, or inspection</div>
+            </div>
+          </label>
+        </div>
+
+        <div>
+          <%= radio_button_tag :service_category, "solar", false, id: "service-solar", class: "sr-only peer" %>
+          <label for="service-solar" class="flex items-center justify-center w-full p-4 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:text-gray-900">
+            <div>
+              <div class="text-lg font-semibold">Solar</div>
+              <div class="text-sm">Solar panel service or installation</div>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <label class="block mb-2 text-sm font-medium text-gray-900">Service Type</label>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div>
+          <%= radio_button_tag :service_type, "installation", true, id: "type-installation", class: "sr-only peer" %>
+          <label for="type-installation" class="flex items-center justify-center w-full p-3 text-gray-900 bg-white border-2 border-gray-900 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900">
+            <span class="font-semibold">Installation</span>
+          </label>
+        </div>
+
+        <div>
+          <%= radio_button_tag :service_type, "repair", false, id: "type-repair", class: "sr-only peer" %>
+          <label for="type-repair" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:text-gray-900">
+            <span class="font-semibold">Repair</span>
+          </label>
+        </div>
+
+        <div>
+          <%= radio_button_tag :service_type, "maintenance", false, id: "type-maintenance", class: "sr-only peer" %>
+          <label for="type-maintenance" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:text-gray-900">
+            <span class="font-semibold">Maintenance</span>
+          </label>
+        </div>
+
+        <div>
+          <%= radio_button_tag :service_type, "inspection", false, id: "type-inspection", class: "sr-only peer" %>
+          <label for="type-inspection" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:text-gray-900">
+            <span class="font-semibold">Inspection</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <label for="address" class="block mb-2 text-sm font-medium text-gray-900">Service Address</label>
+      <%= text_field_tag :address, nil, 
+        id: "address",
+        placeholder: "123 Main St, City, State ZIP",
+        class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-gray-500 focus:border-gray-500 block w-full p-2.5" %>
+    </div>
+
+    <div>
+      <label for="issue_category" class="block mb-2 text-sm font-medium text-gray-900">Issue Category</label>
+      <%= select_tag :issue_category,
+        options_for_select([
+          "Leak",
+          "Damage",
+          "Installation",
+          "Maintenance",
+          "Inspection",
+          "Other"
+        ]),
+        id: "issue_category",
+        class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-gray-500 focus:border-gray-500 block w-full p-2.5" %>
+    </div>
+
+    <div>
+      <label for="description" class="block mb-2 text-sm font-medium text-gray-900">Description</label>
+      <%= text_area_tag :description, nil, 
+        rows: 4, 
+        required: true, 
+        id: "description",
+        placeholder: "Please describe the issue or service needed...",
+        class: "block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-gray-500 focus:border-gray-500" %>
+    </div>
+
+    <div>
+      <label for="availability" class="block mb-2 text-sm font-medium text-gray-900">Availability</label>
+      <%= text_field_tag :availability, nil, 
+        id: "availability",
+        placeholder: "e.g., Weekdays after 3pm, Weekends only",
+        class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-gray-500 focus:border-gray-500 block w-full p-2.5" %>
+    </div>
+
+    <div class="flex items-center">
+      <%= check_box_tag :urgent, "1", false, 
+        id: "urgent",
+        class: "w-4 h-4 text-gray-900 bg-gray-100 border-gray-300 rounded focus:ring-gray-500 focus:ring-2" %>
+      <label for="urgent" class="ms-2 text-sm font-medium text-gray-900">Mark as urgent</label>
+    </div>
+
+    <div class="flex gap-3 pt-4">
+      <%= submit_tag "Submit Request", 
+        class: "text-white bg-gray-900 hover:bg-gray-800 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5" %>
+      <%= link_to "Cancel", root_path, 
+        class: "text-gray-900 bg-white border border-gray-300 hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 font-medium rounded-lg text-sm px-5 py-2.5" %>
+    </div>
+
+  <% end %>
+</div>
