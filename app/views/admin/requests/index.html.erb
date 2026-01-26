@@ -1,0 +1,139 @@
+<div class="max-w-7xl mx-auto px-6 py-10">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-900">Service Requests</h1>
+      <p class="mt-2 text-gray-600">Manage all MARS customer service requests</p>
+    </div>
+  </div>
+
+  <!-- Summary Stats -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+    <div class="block p-6 bg-white border border-gray-200 rounded-lg shadow">
+      <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900"><%= @total_count || 0 %></h5>
+      <p class="font-normal text-gray-600">Total Requests</p>
+    </div>
+    <div class="block p-6 bg-white border border-gray-200 rounded-lg shadow">
+      <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900"><%= @pending_count || 0 %></h5>
+      <p class="font-normal text-gray-600">Pending</p>
+    </div>
+    <div class="block p-6 bg-white border border-gray-200 rounded-lg shadow">
+      <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900"><%= @in_progress_count || 0 %></h5>
+      <p class="font-normal text-gray-600">In Progress</p>
+    </div>
+    <div class="block p-6 bg-white border border-gray-200 rounded-lg shadow">
+      <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900"><%= @completed_count || 0 %></h5>
+      <p class="font-normal text-gray-600">Completed</p>
+    </div>
+  </div>
+
+  <!-- Filters Card -->
+  <div class="block p-6 bg-white border border-gray-200 rounded-lg shadow mb-6">
+    <h5 class="mb-4 text-lg font-bold text-gray-900">Filter Requests</h5>
+    <%= form_with url: admin_requests_path, method: :get, class: "grid grid-cols-1 md:grid-cols-4 gap-4" do |f| %>
+      <div>
+        <label for="status" class="block mb-2 text-sm font-medium text-gray-900">Status</label>
+        <%= select_tag :status, 
+          options_for_select([
+            ["All", ""],
+            ["Submitted", "submitted"],
+            ["Triaged", "triaged"],
+            ["Scheduled", "scheduled"],
+            ["In Progress", "in_progress"],
+            ["Completed", "completed"]
+          ], params[:status]),
+          id: "status",
+          class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-gray-500 focus:border-gray-500 block w-full p-2.5" %>
+      </div>
+
+      <div>
+        <label for="service_category" class="block mb-2 text-sm font-medium text-gray-900">Service Category</label>
+        <%= select_tag :service_category,
+          options_for_select([
+            ["All", ""],
+            ["Roofing", "roofing"],
+            ["Solar", "solar"]
+          ], params[:service_category]),
+          id: "service_category",
+          class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-gray-500 focus:border-gray-500 block w-full p-2.5" %>
+      </div>
+
+      <div>
+        <label for="severity" class="block mb-2 text-sm font-medium text-gray-900">Severity</label>
+        <%= select_tag :severity,
+          options_for_select([
+            ["All", ""],
+            ["Urgent", "urgent"],
+            ["Normal", "normal"]
+          ], params[:severity]),
+          id: "severity",
+          class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-gray-500 focus:border-gray-500 block w-full p-2.5" %>
+      </div>
+
+      <div class="flex items-end">
+        <%= submit_tag "Apply Filters", 
+          class: "w-full text-white bg-gray-800 hover:bg-gray-900 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Requests Table -->
+  <div class="relative overflow-x-auto shadow rounded-lg">
+    <table class="w-full text-sm text-left text-gray-900">
+      <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+        <tr>
+          <th scope="col" class="px-6 py-3">Tracking ID</th>
+          <th scope="col" class="px-6 py-3">Customer</th>
+          <th scope="col" class="px-6 py-3">Service</th>
+          <th scope="col" class="px-6 py-3">Status</th>
+          <th scope="col" class="px-6 py-3">Priority</th>
+          <th scope="col" class="px-6 py-3">Created</th>
+          <th scope="col" class="px-6 py-3">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if @requests.present? && @requests.any? %>
+          <% @requests.each do |request| %>
+            <tr class="bg-white border-b hover:bg-gray-50">
+              <th scope="row" class="px-6 py-4 font-mono font-medium text-gray-900 whitespace-nowrap">
+                <%= request["tracking_id"] %>
+              </th>
+              <td class="px-6 py-4">
+                <div class="font-medium text-gray-900"><%= request["customer_name"] %></div>
+                <div class="text-gray-600 text-xs"><%= request["customer_email"] %></div>
+              </td>
+              <td class="px-6 py-4">
+                <div class="text-gray-900"><%= request["service_category"].capitalize %></div>
+                <div class="text-gray-600 text-xs"><%= request["service_type"].capitalize %></div>
+              </td>
+              <td class="px-6 py-4">
+                <span class="<%= status_badge_class(request['status']) %>">
+                  <%= request["status"].humanize %>
+                </span>
+              </td>
+              <td class="px-6 py-4">
+                <% if request["severity"] == "urgent" %>
+                  <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded">Urgent</span>
+                <% else %>
+                  <span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">Normal</span>
+                <% end %>
+              </td>
+              <td class="px-6 py-4 text-gray-600">
+                <%= Time.parse(request["created_at"]).strftime("%b %d, %Y") rescue request["created_at"] %>
+              </td>
+              <td class="px-6 py-4">
+                <%= link_to "View", admin_request_path(request["id"]), 
+                  class: "font-medium text-gray-800 hover:underline" %>
+              </td>
+            </tr>
+          <% end %>
+        <% else %>
+          <tr class="bg-white">
+            <td colspan="7" class="px-6 py-8 text-center text-gray-600">
+              No service requests found.
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

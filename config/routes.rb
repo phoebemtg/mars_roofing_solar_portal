@@ -16,6 +16,8 @@ Rails.application.routes.draw do
   resources :requests, only: [:new, :create, :show]
   get "track", to: "requests#track", as: :track_request
 
-
+  namespace :admin do
+    resources :requests, only: [:index, :show, :update, :destroy]
+  end
 
 end
