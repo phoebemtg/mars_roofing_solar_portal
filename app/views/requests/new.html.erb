@@ -31,7 +31,7 @@
       <div class="grid md:grid-cols-2 gap-4">
         <div>
           <%= radio_button_tag :service_category, "roofing", true, id: "service-roofing", class: "sr-only peer" %>
-          <label for="service-roofing" class="flex items-center justify-center w-full p-4 text-gray-900 bg-white border-2 border-gray-900 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900">
+          <label for="service-roofing" class="flex items-center justify-center w-full p-4 text-gray-900 bg-white border-2 border-gray-600 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-600">
             <div>
               <div class="text-lg font-semibold">Roofing</div>
               <div class="text-sm text-gray-600">Roof repair, installation, or inspection</div>
@@ -41,7 +41,7 @@
 
         <div>
           <%= radio_button_tag :service_category, "solar", false, id: "service-solar", class: "sr-only peer" %>
-          <label for="service-solar" class="flex items-center justify-center w-full p-4 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:text-gray-900">
+          <label for="service-solar" class="flex items-center justify-center w-full p-4 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-600 peer-checked:text-gray-900">
             <div>
               <div class="text-lg font-semibold">Solar</div>
               <div class="text-sm">Solar panel service or installation</div>
@@ -56,28 +56,28 @@
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div>
           <%= radio_button_tag :service_type, "installation", true, id: "type-installation", class: "sr-only peer" %>
-          <label for="type-installation" class="flex items-center justify-center w-full p-3 text-gray-900 bg-white border-2 border-gray-900 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900">
+          <label for="type-installation" class="flex items-center justify-center w-full p-3 text-gray-900 bg-white border-2 border-gray-600 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-600">
             <span class="font-semibold">Installation</span>
           </label>
         </div>
 
         <div>
           <%= radio_button_tag :service_type, "repair", false, id: "type-repair", class: "sr-only peer" %>
-          <label for="type-repair" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:text-gray-900">
+          <label for="type-repair" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-600 peer-checked:text-gray-900">
             <span class="font-semibold">Repair</span>
           </label>
         </div>
 
         <div>
           <%= radio_button_tag :service_type, "maintenance", false, id: "type-maintenance", class: "sr-only peer" %>
-          <label for="type-maintenance" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:text-gray-900">
+          <label for="type-maintenance" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-600 peer-checked:text-gray-900">
             <span class="font-semibold">Maintenance</span>
           </label>
         </div>
 
         <div>
           <%= radio_button_tag :service_type, "inspection", false, id: "type-inspection", class: "sr-only peer" %>
-          <label for="type-inspection" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:text-gray-900">
+          <label for="type-inspection" class="flex items-center justify-center w-full p-3 text-gray-600 bg-white border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 peer-checked:border-gray-600 peer-checked:text-gray-900">
             <span class="font-semibold">Inspection</span>
           </label>
         </div>
@@ -133,8 +133,8 @@
     </div>
 
     <div class="flex gap-3 pt-4">
-      <%= submit_tag "Submit Request", 
-        class: "text-white bg-gray-900 hover:bg-gray-800 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5" %>
+      <%= submit_tag "Submit Request",
+        class: "text-white bg-gray-600 hover:bg-gray-700 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5" %>
       <%= link_to "Cancel", root_path, 
         class: "text-gray-900 bg-white border border-gray-300 hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 font-medium rounded-lg text-sm px-5 py-2.5" %>
     </div>
