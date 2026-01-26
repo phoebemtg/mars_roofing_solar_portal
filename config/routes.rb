@@ -18,7 +18,9 @@ Rails.application.routes.draw do
 
   #admin routes
   namespace :admin do
-    resources :requests, only: [:index, :show, :update, :destroy]
+    resources :requests, only: [:index, :show, :update, :destroy] do
+      resources :updates, only: [:create]
+    end
   end
 
 end

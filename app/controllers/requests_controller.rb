@@ -1,6 +1,14 @@
 class RequestsController < ApplicationController
   
   def create
+
+    # Ensure form doesn't get submitted with invalid data 
+    if params[:customer_name].blank? || params[:customer_email].blank? || params[:description].blank?
+      flash[:error] = "Please fill out all required fields (Name, Email, and Description)"
+      redirect_to new_request_path
+      return
+    end
+
     # requests are either marked as regular or urgent (for actively leaking roofs) so that they can be prioritized
     severity = "standard"
     severity = "urgent" if params[:urgent] == "1"
