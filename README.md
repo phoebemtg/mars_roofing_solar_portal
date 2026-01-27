@@ -56,7 +56,7 @@ http://localhost:3000/admin/requests
 
 # NetSuite Integration:
 
-- Automatically create cases when customers submit requests
+- Automatically create project when customers submit requests
 - Sync customer data and service history
 - Track billing and invoicing for completed work
 - Create service contracts and agreements

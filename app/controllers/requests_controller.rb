@@ -25,14 +25,14 @@ class RequestsController < ApplicationController
     )
 
     # Add initial confirmation message to the timeline
-    RequestUpdateStore.new.create(
+    RequestUpdateStore.new.add(
       request_id: req["id"],
       created_by: "system",
       visible_to_customer: true,
       message: "Request received."
     )
     
-    redirect_to request_path(req["tracking_id"])
+    redirect_to request_path(req["id"])
   end
 
   # Track request - redirects to show page
