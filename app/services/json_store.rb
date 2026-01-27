@@ -16,12 +16,13 @@ class JsonStore
   
     def create(attrs)
         records = all
-        new_record = attrs.transform_keys(&:to_s).merge( #more generic so it can handle any attribute
+        # Convert symbol keys to strings so this works with any hash format
+        new_record = attrs.transform_keys(&:to_s).merge(
           "id" => SecureRandom.uuid,
           "created_at" => Time.current.to_s,
           "updated_at" => Time.current.to_s
         )
-        records.unshift(new_record)  # Adds to beginning of array
+        records.unshift(new_record)  # add to beginning so newest are first
         save(records)
         new_record
       end
@@ -29,13 +30,12 @@ class JsonStore
       def update(id, attrs)
         records = all
         record = records.find { |r| r["id"] == id }
-        return unless record 
-        
-        # Iterate through each updated value
+        return unless record
+
         attrs.each do |key, value|
           record[key.to_s] = value
         end
-        
+
         record["updated_at"] = Time.current.to_s
         save(records)
         record

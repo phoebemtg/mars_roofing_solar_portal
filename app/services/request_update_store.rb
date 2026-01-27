@@ -4,13 +4,12 @@ class RequestUpdateStore < JsonStore
     end
 
     def for_request(request_id)
-      # Get all updates for this request
       where { |u| u["request_id"] == request_id }
-        .sort_by { |u| u["created_at"] } # newest results first
-        .reverse
+        .sort_by { |u| u["created_at"] }
+        .reverse  # newest first
     end
 
-    # Alias for create method
+    # Convenience method - just calls create
     def add(attrs)
       create(attrs)
     end

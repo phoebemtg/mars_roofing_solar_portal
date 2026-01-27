@@ -59,8 +59,7 @@ module Admin
           return
         end
 
-        # Note: JsonStore doesn't have a delete method, so you'd need to add one
-        # For now, just redirect with a notice
+        # Would need to implement delete in JsonStore first
         redirect_to admin_requests_path, alert: "Delete functionality needs to be implemented in JsonStore"
       end
 

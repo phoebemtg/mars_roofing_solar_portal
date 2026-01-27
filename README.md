@@ -27,8 +27,8 @@ http://localhost:3000/admin/requests
 - Submit a service request for roofing or solars
 - Get tracking ID and view status of requests
 
-# For Admins: 
-- View all requests in inbox with filtering options for status, category, service type and sevarity
+# For Admins:
+- View all requests in inbox with filtering options for status, category, and severity
 - Update status of requests which automatically updates customer
 - Post notes and updates visible to customers
 - Monitor request timeline and history
@@ -46,8 +46,8 @@ http://localhost:3000/admin/requests
 - Recieve a tracking ID (MARS-XXXXXX)
 - View status and see updates using tracking ID
 
-# Admin flow: 
-- View requests in inbox (can filter by status, category, service type and sevarity) 
+# Admin flow:
+- View requests in inbox (can filter by status, category, and severity)
 - Update status as (submitted, triaged, scheduled, in_progress, completed)
 - Post updates visible to customer
 - Monitor request timeline and history
@@ -88,6 +88,5 @@ app/
 │   ├── service_request_store.rb   # Service request operations
 │   └── request_update_store.rb    # Timeline and update operations
 └── views/
-    ├── home/                      # Landing page
-    ├── requests/                  # Customer intake for and tracking page
+    ├── requests/                  # Customer intake form and tracking page
     └── admin/                     # Admin portal and update page

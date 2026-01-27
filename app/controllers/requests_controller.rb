@@ -1,15 +1,14 @@
 class RequestsController < ApplicationController
   
   def create
-
-    # Ensure form doesn't get submitted with invalid data 
+    # Basic validation - normally would use model validations but keeping it simple with JSON storage
     if params[:customer_name].blank? || params[:customer_email].blank? || params[:description].blank?
       flash[:error] = "Please fill out all required fields (Name, Email, and Description)"
       redirect_to new_request_path
       return
     end
 
-    # requests are either marked as regular or urgent (for actively leaking roofs) so that they can be prioritized
+    # Mark urgent requests (like active leaks) so they can be prioritized
     severity = "standard"
     severity = "urgent" if params[:urgent] == "1"
     
@@ -19,13 +18,13 @@ class RequestsController < ApplicationController
       service_category: params[:service_category],
       service_type: params[:service_type],
       address: params[:address],
-      issue_category: params[:issue_category], #dependent on service category
+      issue_category: params[:issue_category],
       description: params[:description],
       availability: params[:availability],
       severity: severity
     )
 
-    # add confirmation message to timeline
+    # Add initial confirmation message to the timeline
     RequestUpdateStore.new.create(
       request_id: req["id"],
       created_by: "system",
@@ -47,14 +46,14 @@ class RequestsController < ApplicationController
 
   # Shows one service request and timeline with updates
   def show
-
-    # finds request using tracking id (MARS-XXXXXX) or alternatively the UUID
+    # Try to find by tracking ID first (MARS-XXXXXX), fall back to UUID for admin links
     @request = ServiceRequestStore.new.find_by_tracking_id(params[:id]) || ServiceRequestStore.new.find(params[:id])
+
     unless @request
       redirect_to root_path, alert: "Please enter a valid tracking ID in the format MARS-XXXXXX"
       return
     end
-    
+
     @updates = RequestUpdateStore.new.for_request(@request["id"])
   end
 end
